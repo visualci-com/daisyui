@@ -1,0 +1,30 @@
+name: VisualCI
+on:
+  push:
+    branches: [visualci-setup, 'replay/*-base']
+  pull_request:
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    env:
+      VISUALCI_TOKEN: ${{ secrets.VISUALCI_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: visualci/render.sh visualci-out
+      - uses: DocSpring/visualci/clients/github-action@v0.2.24
+        if: always() && env.VISUALCI_TOKEN != ''
+        with:
+          upload: visualci-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: visualci-out

@@ -1,0 +1,2 @@
+{ "name": "visualci-daisyui-pages", "private": true, "type": "module",
+  "devDependencies": { "@tailwindcss/cli": "4.3.5", "tailwindcss": "4.3.5", "@tailwindcss/typography": "0.5.20", "playwright": "1.65.2" } }
